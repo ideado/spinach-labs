@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spinach Labs — Software for people managing chronic conditions</title>
+  <meta name="description" content="We build health apps for people living with chronic conditions. Thoughtful software for the long game.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green:       #3A6349;
+      --green-light: #EBF2EE;
+      --green-mid:   #6B9A7A;
+      --ink:         #1C1C1C;
+      --paper:       #FAFAF7;
+      --warm:        #F5F0E8;
+      --rule:        #E0DDD6;
+      --mid:         #7A776F;
+      --accent:      #C97B4B;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { font-size: 17px; scroll-behavior: smooth; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, sans-serif;
+      font-weight: 400;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Layout ── */
+    .container { max-width: 700px; margin: 0 auto; padding: 0 2rem; }
+
+    section { padding: 5rem 0; border-bottom: 1px solid var(--rule); }
+    section:last-of-type { border-bottom: none; }
+
+    /* ── Nav ── */
+    nav {
+      padding: 1.6rem 0;
+      border-bottom: 1px solid var(--rule);
+      background: var(--paper);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .wordmark {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      text-decoration: none;
+    }
+
+    .logo-mark {
+      width: 28px;
+      height: 28px;
+      background: var(--green);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-mark svg { width: 16px; height: 16px; fill: white; }
+
+    .wordmark-text {
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .wordmark-text span {
+      font-weight: 300;
+      color: var(--mid);
+    }
+
+    nav ul { list-style: none; display: flex; gap: 1.8rem; }
+
+    nav a {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--mid);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    nav a:hover { color: var(--green); }
+
+    /* ── Hero ── */
+    #hero {
+      padding: 6rem 0 5rem;
+      background: var(--green-light);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 1.2rem;
+    }
+
+    h1 {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 2.8rem;
+      font-weight: 400;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin-bottom: 1.6rem;
+    }
+
+    h1 em { font-style: italic; color: var(--green); }
+
+    .lede {
+      font-size: 1.1rem;
+      font-weight: 300;
+      line-height: 1.75;
+      color: #3D3D3A;
+      max-width: 560px;
+    }
+
+    /* ── Headings ── */
+    h2 {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.6rem;
+      font-weight: 400;
+      color: var(--ink);
+      margin-bottom: 1.2rem;
+    }
+
+    h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.4rem;
+    }
+
+    p { margin-bottom: 1.1rem; }
+    p:last-child { margin-bottom: 0; }
+
+    /* ── Mission strip ── */
+    .mission-strip {
+      background: var(--green);
+      color: white;
+      padding: 2rem 0;
+      border-bottom: none;
+    }
+
+    .mission-strip p {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.2rem;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.92);
+      margin: 0;
+    }
+
+    /* ── Product card ── */
+    .product-card {
+      background: white;
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .product-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: var(--warm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+
+    .product-body h3 { font-size: 1.1rem; margin-bottom: 0.3rem; }
+
+    .product-body .tagline {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--green);
+      margin-bottom: 0.8rem;
+      letter-spacing: 0.02em;
+    }
+
+    .product-body p { font-size: 0.95rem; color: #444; line-height: 1.65; }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 1rem;
+    }
+
+    .pill {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.6rem;
+      border-radius: 99px;
+      background: var(--green-light);
+      color: var(--green);
+    }
+
+    .pill.coming-soon {
+      background: var(--warm);
+      color: var(--mid);
+    }
+
+    /* ── Principles ── */
+    .principles {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .principle {
+      border-top: 2px solid var(--green-light);
+      padding-top: 1rem;
+    }
+
+    .principle h3 { color: var(--green); font-size: 0.9rem; }
+
+    .principle p { font-size: 0.9rem; color: var(--mid); line-height: 1.6; margin-top: 0.3rem; }
+
+    /* ── About ── */
+    blockquote {
+      border-left: 3px solid var(--green);
+      padding: 0.5rem 0 0.5rem 1.4rem;
+      margin: 2rem 0;
+      font-family: 'Lora', Georgia, serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--green);
+      line-height: 1.65;
+    }
+
+    /* ── Contact ── */
+    .contact-links { margin-top: 1.8rem; display: flex; flex-direction: column; gap: 0.6rem; }
+
+    .contact-links a {
+      font-size: 0.95rem;
+      color: var(--green);
+      text-decoration: none;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .contact-links a:hover { text-decoration: underline; }
+
+    /* ── Footer ── */
+    footer { padding: 2.5rem 0; background: var(--warm); }
+
+    footer .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    footer p {
+      font-size: 0.75rem;
+      color: var(--mid);
+      margin: 0;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      h1 { font-size: 2rem; }
+      section { padding: 3rem 0; }
+      .product-card { grid-template-columns: 1fr; }
+      .principles { grid-template-columns: 1fr; }
+      nav ul { gap: 1rem; }
+      footer .container { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav>
+    <div class="container">
+      <a href="/" class="wordmark">
+        <div class="logo-mark">
+          <!-- Simple leaf/plant mark -->
+          <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 14 C8 14 3 10 3 6 C3 3.2 5.2 1 8 1 C10.8 1 13 3.2 13 6 C13 10 8 14 8 14Z"/>
+          </svg>
+        </div>
+        <span class="wordmark-text">spinach<span> labs</span></span>
+      </a>
+      <ul>
+        <li><a href="#apps">Apps</a></li>
+        <li><a href="#principles">Principles</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section id="hero">
+    <div class="container">
+      <p class="eyebrow">Software for the long game</p>
+      <h1>Health apps built for people<br>who know their body<br><em>better than anyone.</em></h1>
+      <p class="lede">Living with a chronic condition means becoming an expert in yourself — in your patterns, your triggers, your limits, and your resilience. We build software that meets that expertise where it is, and makes the hard work of managing your health a little less hard.</p>
+    </div>
+  </section>
+
+  <!-- Mission strip -->
+  <div class="mission-strip">
+    <div class="container">
+      <p>"Spinach is good for you. So is knowing yourself. We build apps that make the second one easier."</p>
+    </div>
+  </div>
+
+  <!-- Apps -->
+  <section id="apps">
+    <div class="container">
+      <h2>Our apps</h2>
+      <p>We focus on conditions that are underserved by mainstream health tech — chronic, complex, and often invisible. Each app is built on deep research, with patients involved from day one.</p>
+
+      <div class="product-card">
+        <div class="product-icon">🌿</div>
+        <div class="product-body">
+          <h3>EDS Buddy</h3>
+          <p class="tagline">Chronic symptom tracker with Flare Mode</p>
+          <p>A symptom tracker designed specifically for people with Ehlers-Danlos Syndrome and hypermobility spectrum disorders — with deep support for the comorbidities that come with them: POTS, MCAS, chronic pain, fatigue, and neurodivergence.</p>
+          <p>The feature no other app has: <strong>Flare Mode</strong> — a stripped-back, dark, minimal interface that activates on bad days, when cognitive load needs to be as low as possible and the app needs to just work without asking much of you.</p>
+          <div class="pill-row">
+            <span class="pill">Symptom tracking</span>
+            <span class="pill">Flare Mode</span>
+            <span class="pill">Predictive engine</span>
+            <span class="pill">Doctor reports</span>
+            <span class="pill">Pressure forecasting</span>
+            <span class="pill">iOS</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-icon">🔬</div>
+        <div class="product-body">
+          <h3>Future apps</h3>
+          <p class="tagline">In research</p>
+          <p>We're researching the next conditions to build for — applying the same patient-first, low-cognitive-load, evidence-grounded approach to other chronic conditions that mainstream health apps underserve.</p>
+          <p>If you live with a chronic condition and have thoughts on what's missing in the tools available to you, we'd love to hear from you.</p>
+          <div class="pill-row">
+            <span class="pill coming-soon">ME/CFS</span>
+            <span class="pill coming-soon">Fibromyalgia</span>
+            <span class="pill coming-soon">POTS</span>
+            <span class="pill coming-soon">Long COVID</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Principles -->
+  <section id="principles">
+    <div class="container">
+      <h2>How we build</h2>
+      <p>Every product decision comes back to the same question: does this make a hard day easier, or does it make it harder?</p>
+
+      <div class="principles">
+        <div class="principle">
+          <h3>Patient-led research</h3>
+          <p>We research the conditions we build for before writing a line of code. Real communities, real Reddit threads, real clinic notes.</p>
+        </div>
+        <div class="principle">
+          <h3>Low cognitive load first</h3>
+          <p>On bad days, apps that ask too much get abandoned. We design for your worst days, not your best ones.</p>
+        </div>
+        <div class="principle">
+          <h3>Neurodivergent-aware</h3>
+          <p>EDS and ADHD/autism overlap significantly. Every interface is designed with that in mind — no guilt, no overwhelm, no shame.</p>
+        </div>
+        <div class="principle">
+          <h3>Evidence-grounded</h3>
+          <p>Predictive models seeded from published research. Pressure/weather correlations from real studies. Nothing made up.</p>
+        </div>
+        <div class="principle">
+          <h3>Privacy by default</h3>
+          <p>Your health data stays on your device. No ads. No data selling. No surveillance.</p>
+        </div>
+        <div class="principle">
+          <h3>Built to last</h3>
+          <p>Chronic means long-term. The apps need to work for years, not just months. We design for retention, not just acquisition.</p>
+        </div>
+      </div>
+
+      <blockquote>
+        "Most health apps are built for people who want to optimise. We build for people who are managing — which is a different problem entirely."
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <h2>About Spinach Labs</h2>
+
+      <p>Spinach Labs is an independent health app studio. We build products for people living with chronic conditions — the patients who fall between the cracks of mainstream health tech because their conditions are complex, fluctuating, and invisible to everyone except themselves.</p>
+
+      <p>The name comes from a simple idea: spinach is good for you, even when it's not what you feel like. Managing a chronic condition is like that. You do it because you have to, because your body asks it of you, because the alternative is worse. Spinach Labs builds the tools that make the doing a little easier — and occasionally, even satisfying.</p>
+
+      <p>We sit at the intersection of two things: deep knowledge of the product and design side (what makes a health app actually useful versus just well-rated), and hands-on delivery capability (we build the things we design). Most health apps fail not because the idea was wrong but because the execution missed what patients actually need on the ground. We try to close that gap.</p>
+
+      <p>Spinach Labs is part of the <a href="https://ideado.github.io/commonplace/" style="color: var(--green); text-decoration: none; border-bottom: 1px solid var(--rule);">Ideado</a> family of ventures.</p>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <h2>Get in touch</h2>
+      <p>If you're a patient with a chronic condition and want to share what's missing in the tools available to you — we genuinely want to hear from you. This is how our research starts.</p>
+      <p>If you're a clinician, researcher, or patient organisation interested in working together, we're open to conversations.</p>
+
+      <div class="contact-links">
+        <a href="https://github.com/ideado/flare">↗ EDS Buddy on GitHub</a>
+        <a href="https://github.com/ideado/spinach-labs">↗ Spinach Labs on GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>© 2026 Spinach Labs</p>
+      <p>Software for the long game.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
