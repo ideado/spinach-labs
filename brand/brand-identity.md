@@ -25,7 +25,9 @@ Spinach is good for you — even when it's not what you feel like. Managing a ch
 ## 2. Positioning
 
 ### Tagline
-> **Software for the long game.**
+> **Good. For you.**
+
+The period between "Good." and "For you." is intentional. It carries two meanings simultaneously: the health claim (*this is good for you*) and the quiet acknowledgement (*well done — this is for you*). The pause does the work.
 
 ### One-sentence
 > *Spinach Labs builds health apps for people managing chronic conditions — designed for the reality of bad days, not just the optimism of good ones.*

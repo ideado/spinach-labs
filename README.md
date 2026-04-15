@@ -48,4 +48,4 @@ brand/       identity and design direction
 
 ---
 
-*Spinach Labs. Software for the long game.*
+*Spinach Labs. Good. For you.*
